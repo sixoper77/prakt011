@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Про коледж{% endblock %}
+{% block content %}
+<h1>{{ info.name|upper }}</h1>
+<div class="info-block">
+    <p>Скорочена назва: {{ info.short_name }}</p>
+    <p>Рік заснування: {{ info.founded }}</p>
+    <p>Коледжу вже {{ age }} років.</p>
+    <p>Адреса: {{ info.address }}</p>
+    <p>Телефон: <a href="tel:{{ info.phone }}">{{ info.phone }}</a></p>
+    <p>Email: <a href="mailto:{{ info.email }}">{{ info.email }}</a></p>
+    <p>Вебсайт: {{ info.website|default('не вказано', true) }}</p>
+</div>
+<h2>Відділення</h2>
+<ol>
+    {% for dept in info.departments %}
+    <li>{{ dept|title }}</li>
+    {% endfor %}
+</ol>
+{% endblock %}

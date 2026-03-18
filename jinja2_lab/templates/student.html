@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}
+{% if student %}{{ student.name }}{% else %}Студента не знайдено{% endif %}
+{% endblock %}
+{% block content %}
+{% if student %}
+<h1>{{ student.name }}</h1>
+<div class="info-block">
+    <p>Група: {{ student.group }}</p>
+    <p>Курс: {{ student.course }}</p>
+    <p>Email: <a href="mailto:{{ student.email }}">{{ student.email }}</a></p>
+    <p>Середній бал: {{ student.gpa }}
+        {% if student.gpa >= 4.5 %}
+        — <span class="gpa-excellent">Відмінник</span>
+        {% elif student.gpa >= 3.5 %}
+        — <span class="gpa-good">Добре</span>
+        {% else %}
+        — <span class="gpa-poor">Потрібно покращити</span>
+        {% endif %}
+    </p>
+    <p>Статус:
+        {% if student.is_active %}
+        <span class="active">Активний</span>
+        {% else %}
+        <span class="inactive">Неактивний</span>
+        {% endif %}
+    </p>
+</div>
+<h2>Предмети</h2>
+{% if student.subjects %}
+<ul>
+    {% for subject in student.subjects %}
+    <li>{{ subject }}</li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>Предмети не призначені</p>
+{% endif %}
+{% else %}
+<p>Студента не знайдено.</p>
+{% endif %}
+<a class="back-link" href="{{ url_for('students_list') }}">← Повернутися до списку</a>
+{% endblock %}
