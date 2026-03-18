@@ -138,3 +138,7 @@ def schedule_view():
 def about():
     age = datetime.now().year - college_info["founded"]
     return render_template("about.html", info=college_info, age=age)
+
+
+if __name__ == "__main__":
+    app.run()
